@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ETERNIA Tours & Travels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background: #0a3d62;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* Image Slider */
+        .slider {
+            position: relative;
+            max-width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: none;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Packages */
+        section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 280px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #38ada9;
+            border: none;
+            padding: 10px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #079992;
+        }
+
+        /* Booking Form */
+        .form-container {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #0a3d62;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .packages {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="#booking">Book Now</a>
+</nav>
+
+<!-- Image Slider -->
+<div class="slider">
+    <img class="slides" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944">
+    <img class="slides" src="https://images.unsplash.com/photo-1589881133595-46c9a7ef4d6e">
+    <img class="slides" src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e">
+</div>
+
+<section id="packages">
+    <h2>Kerala Tour Packages</h2>
+    <div class="packages" id="packageList">
+        <!-- Admin Editable Area -->
+    </div>
+</section>
+
+<section id="booking">
+    <h2>Book Your Trip</h2>
+    <div class="form-container">
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="Your Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <select required>
+                <option value="">Select Package</option>
+                <option>Munnar</option>
+                <option>Alleppey</option>
+                <option>Thekkady</option>
+            </select>
+            <input type="date" required>
+            <button type="submit">Submit Booking</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>Contact Us</h3>
+    <p><strong>Name:</strong> Vishnuraj</p>
+    <p><strong>Mobile:</strong> 9400512096, 8660335081</p>
+    <p>© 2026 Dream Kerala Travels | All Rights Reserved</p>
+</footer>
+
+<script>
+    /* Image Slider */
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let slides = document.getElementsByClassName("slides");
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) { slideIndex = 1 }
+        slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, 3000);
+    }
+
+    /* Admin Editable Packages */
+    const packages = [
+        { name: "Munnar", price: "₹8,999", days: "3 Days / 2 Nights" },
+        { name: "Alleppey", price: "₹6,999", days: "2 Days / 1 Night" },
+        { name: "Thekkady", price: "₹7,999", days: "3 Days / 2 Nights" }
+    ];
+
+    const packageList = document.getElementById("packageList");
+
+    packages.forEach(pkg => {
+        packageList.innerHTML += `
+            <div class="card">
+                <h3>${pkg.name}</h3>
+                <p>${pkg.days}</p>
+                <p><strong>${pkg.price}</strong></p>
+                <button>Book Now</button>
+            </div>
+        `;
+    });
+
+    /* Booking Form */
+    function submitForm(event) {
+        event.preventDefault();
+        alert("Booking Submitted Successfully! We will contact you soon.");
+    }
+</script>
+
+</body>
+</html>
